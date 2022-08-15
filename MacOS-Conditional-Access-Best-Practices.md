@@ -22,11 +22,12 @@ However, due to the variability introduced by supporting multiple browsers (ASWe
 
 In [Jamf Pro 10.38 and higher](https://docs.jamf.com/technical-articles/Troubleshooting_Microsoft_Azure_Login_Using_JamfAAD.html), an optional configuration was added to use MSAL’s WKWebView instead. This leverages macOS’s built in WebView to present the Azure AD login.
 
- 
-
 This setting is recommended to all environments that are compatible with WKWebView (note some forms of MFA, like hardware tokens, are not supported by WKWebView at time of writing).
 
 To use UseWKWebView, [push this PLIST out to the com.jamf.management.jamfAAD preference domain.](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/useWKWebView.plist)
+
+![Screen shot of UseWKWebView configured](https://user-images.githubusercontent.com/51002118/184687932-de202faf-95f4-4a3f-89cb-76cd8016b6ae.png)
+![UseWKWebView Configuration in Jamf Pro](https://user-images.githubusercontent.com/51002118/184688405-86b9cfdc-02b0-4e31-a957-501dcc288b5b.png) 
 
 
 ### Retry Logic
@@ -41,6 +42,9 @@ In Jamf Pro 10.27 and higher, JamfAAD can be configured to wait and retry a sile
 This setting is recommended for all environments. The retry wait and count settings can be adjusted if desired, but these default settings should cover the most common scenarios.
 
 To configure retry wait and count, [push this PLIST to the com.jamf.management.jamfAAD preference domain.](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/retryWaitAndCount.plist)
+
+![Token wait and retry count settings in Jamf Pro](https://user-images.githubusercontent.com/51002118/184689077-88d3d673-b949-47c5-8657-efe69ac85546.png)
+
 
 
 ***
