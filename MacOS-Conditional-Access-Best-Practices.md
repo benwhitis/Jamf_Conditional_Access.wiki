@@ -109,3 +109,6 @@ _Note: If this command is run as root, it will do more harm than good. If runnin
 This indicates that no WPJ certificate is present in the user’s login keychain. This indicates that either the machine has never been registered via Company Portal, or something has happened to the user’s login keychain. If the machine was previously registered, this may indicate a password reset was performed (password resets will most often result in the loss the existing login keychain). 
 
 Machines in this state should run the registration policy from Self Service.
+
+![Jamf Pro computer smart group using the extension attribute's results to identify registered computers](https://user-images.githubusercontent.com/51002118/184691258-392c8da5-0665-44fb-adc7-bb0a99d82f90.png)
+
