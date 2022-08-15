@@ -59,6 +59,8 @@ Microsoft has published documentation on how to configure the Azure AD SSO exten
 
 In order to grant jamfAAD access to the SSO extension, com.jamf.management. must be added to the AppPrefixAllowList (step 5 in the Microsoft document). [Here's an example plist.](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/SSOeAllowJamfAAD) 
 
+![Custom settings configured in Jamf Pro's SSO Extensions payload](https://user-images.githubusercontent.com/51002118/184689760-475c19df-1be8-4110-b7da-2fc7378e3448.png)
+
 
 ***
 
@@ -66,6 +68,7 @@ In order to grant jamfAAD access to the SSO extension, com.jamf.management. must
 To initiate the registration, the user must run the registration policy from Self Service. A policy that leverages osascript, JamfHelper, or other user notification tools can guide the user to execute the policy and provide some explanation of what is happening and why.
 
 [Here's a link to a script that leverages osascript to prompt the user to register from Self Service.](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/userRegistrationPrompt_osascript)
+![Screen shot of the osascript prompt.](https://user-images.githubusercontent.com/51002118/184690135-26b12089-21e0-4fd0-b454-26984e4b0a2f.png)
 
 
 ***
