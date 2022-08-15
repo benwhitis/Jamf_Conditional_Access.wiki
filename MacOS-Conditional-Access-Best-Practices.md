@@ -9,6 +9,9 @@ In order for Jamf Pro to send data to Microsoft Endpoint Manager, computers must
 
 The following document addresses best practices for registration, including configuration of the jamfAAD agent, Azure AD SSO Extension, using policies to guide the user, and tracking registrations via Extension Attributes.
 
+
+***
+
 ## Configuring the JamfAAD agent
 ### UseWKWebView
 JamfAAD must prompt the user to sign in with their Azure AD credentials in order to obtain a user session token. To do this, JamfAAD leverages [MSAL](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-overview), and defaults to MSAL’s ASWebAuthenticationSessionRequest. ASWebAuthenticationSessionRequest calls on the user’s default browser (if that browser supports ASWebAuth) to handle a sign in to [login.microsoft.com](http://login.microsoft.com/)
@@ -40,22 +43,28 @@ This setting is recommended for all environments. The retry wait and count setti
 To configure retry wait and count, [push this PLIST to the com.jamf.management.jamfAAD preference domain.](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/retryWaitAndCount.plist)
 
 
+***
+
 ## Azure AD SSO Extensions
 
 In MacOS 10.15, Apple rolled out their first iteration of SSO extensions. Microsoft has published their SSO extension, which uses Self Service on macOS, and Microsoft Authenticator on iOS. The SSO extension can handle authentication for any app that uses MSAL, or that supports redirect SSO extensions. Since JamfAAD uses MSAL, this means that the SSO extension can handle the JamfAAD sign in prompts automatically. This reduces the registration flow to a single authentication in Company Portal. 
 
-Note: The SSO extension does not bypass MFA, if the jamfAAD sign in falls into a Conditional Access policy requiring MFA, the user will be prompted to sign in and complete MFA
+_Note: The SSO extension does not bypass MFA, if the jamfAAD sign in falls into a Conditional Access policy requiring MFA, the user will be prompted to sign in and complete MFA_
 
 Microsoft has published documentation on how to configure the Azure AD SSO extension in Jamf Pro here: Microsoft Enterprise SSO plug-in in Jamf Pro
 
 In order to grant jamfAAD access to the SSO extension, com.jamf.management. must be added to the AppPrefixAllowList (step 5 in the Microsoft document). [Here's an example plist.](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/SSOeAllowJamfAAD) 
 
 
+***
+
 ## Prompting Users to Register
 To initiate the registration, the user must run the registration policy from Self Service. A policy that leverages osascript, JamfHelper, or other user notification tools can guide the user to execute the policy and provide some explanation of what is happening and why.
 
 [Here's a link to a script that leverages osascript to prompt the user to register from Self Service.](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/userRegistrationPrompt_osascript)
 
+
+***
 
 ## Tracking Registration
 After users register, there are two things to look for on the computer itself to gauge whether or not the registration was successful: 
@@ -64,10 +73,6 @@ After users register, there are two things to look for on the computer itself to
 * Was jamfAAD able to obtain the Azure AD ID of the user
 
 [Here's a link to an extension attribute that checks both.](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/EA_registrationStatus)
-
-
-
- 
 
 ### The script can return one of four results: 
 
