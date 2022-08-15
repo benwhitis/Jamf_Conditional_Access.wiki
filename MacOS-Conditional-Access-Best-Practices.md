@@ -16,13 +16,11 @@ The following document addresses best practices for registration, including conf
 ### UseWKWebView
 JamfAAD must prompt the user to sign in with their Azure AD credentials in order to obtain a user session token. To do this, JamfAAD leverages [MSAL](https://docs.microsoft.com/en-us/azure/active-directory/develop/msal-overview), and defaults to MSAL’s ASWebAuthenticationSessionRequest. ASWebAuthenticationSessionRequest calls on the user’s default browser (if that browser supports ASWebAuth) to handle a sign in to [login.microsoft.com](http://login.microsoft.com/)
 
-However, due to the variability introduced by supporting multiple browsers (ASWebAuth is supported by Chrome, Edge, and Safari), the default browser can often be a point of failure for Intune registrations. 
+However, due to the variability introduced by supporting multiple browsers (ASWebAuth is supported by Chrome, Edge, and Safari), the default browser can often be a point of failure for conditional access registrations. 
 
  
 
-In [Jamf Pro 10.38 and higher](https://docs.jamf.com/technical-articles/Troubleshooting_Microsoft_Azure_Login_Using_JamfAAD.html), an optional configuration was added to use MSAL’s WKWebView instead. This leverages macOS’s built in WebView to present the Azure AD login.
-
-This setting is recommended to all environments that are compatible with WKWebView (note some forms of MFA, like hardware tokens, are not supported by WKWebView at time of writing).
+In [Jamf Pro 10.38 and higher](https://docs.jamf.com/technical-articles/Troubleshooting_Microsoft_Azure_Login_Using_JamfAAD.html), an optional configuration was added to use MSAL’s WKWebView instead. This leverages macOS’s built in WebView to present the Azure AD login. **This setting is recommended to all environments that are compatible with WKWebView** (note some forms of MFA, like hardware tokens, are not supported by WKWebView at time of writing).
 
 To use UseWKWebView, [push this PLIST out to the com.jamf.management.jamfAAD preference domain.](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/useWKWebView.plist)
 
@@ -37,9 +35,7 @@ In many scenarios, this is jamfAAD helpfully doing its job. For example, if the 
 
 However, jamfAAD may also fail to retrieve a user’s session token in a scenario where the LaunchAgent loads but a stable network connection has not yet been established. This momentary lack of connectivity may result in jamfAAD falling back to the interactive flow, prompting the user to sign in again. This may manifest as the user having a JamfAAD prompt waiting for them every morning.
 
-In Jamf Pro 10.27 and higher, JamfAAD can be configured to wait and retry a silent authentication a configurable number of times before falling back to an interactive flow. Configuring this retry logic to try again just a couple of times over a few minutes is enough to ensure users are not prompted due to network related timing issues. 
-
-This setting is recommended for all environments. The retry wait and count settings can be adjusted if desired, but these default settings should cover the most common scenarios.
+In Jamf Pro 10.27 and higher, JamfAAD can be configured to wait and retry a silent authentication a configurable number of times before falling back to an interactive flow. Configuring this retry logic to try again just a couple of times over a few minutes is enough to ensure users are not prompted due to network related timing issues. **This setting is recommended for all environments.** The retry wait and count settings can be adjusted if desired, but these default settings should cover the most common scenarios.
 
 To configure retry wait and count, [push this PLIST to the com.jamf.management.jamfAAD preference domain.](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/retryWaitAndCount.plist)
 
@@ -55,7 +51,7 @@ In MacOS 10.15, Apple rolled out their first iteration of SSO extensions. Micros
 
 _Note: The SSO extension does not bypass MFA, if the jamfAAD sign in falls into a Conditional Access policy requiring MFA, the user will be prompted to sign in and complete MFA_
 
-Microsoft has published documentation on how to configure the Azure AD SSO extension in Jamf Pro here: Microsoft Enterprise SSO plug-in in Jamf Pro
+Microsoft has published documentation on how to configure the Azure AD SSO extension in Jamf Pro here: [Microsoft Enterprise SSO plug-in in Jamf Pro](https://docs.microsoft.com/en-us/mem/intune/configuration/use-enterprise-sso-plug-in-ios-ipados-macos-with-jamf-pro)
 
 In order to grant jamfAAD access to the SSO extension, com.jamf.management. must be added to the AppPrefixAllowList (step 5 in the Microsoft document). [Here's an example plist.](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/SSOeAllowJamfAAD) 
 
@@ -68,6 +64,7 @@ In order to grant jamfAAD access to the SSO extension, com.jamf.management. must
 To initiate the registration, the user must run the registration policy from Self Service. A policy that leverages osascript, JamfHelper, or other user notification tools can guide the user to execute the policy and provide some explanation of what is happening and why.
 
 [Here's a link to a script that leverages osascript to prompt the user to register from Self Service.](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/userRegistrationPrompt_osascript)
+
 ![Screen shot of the osascript prompt.](https://user-images.githubusercontent.com/51002118/184690135-26b12089-21e0-4fd0-b454-26984e4b0a2f.png)
 
 
@@ -83,19 +80,19 @@ After users register, there are two things to look for on the computer itself to
 
 ### The script can return one of four results: 
 
-* Registered
+1. **Registered**
 
 This signifies that the user has a WPJ certificate in their keychain, and jamfAAD has successfully obtained their Azure AD ID.
 
 
-* WPJ Key present, JamfAAD PLIST missing
+2. **WPJ Key present, JamfAAD PLIST missing**
 
 This signifies that the user has a WPJ certificate in their keychain, but jamfAAD has never run. This may indicate that the user was manually registered via Company Portal without jamfAAD calling the registration. 
 
 Machines in this state should run the registration policy in Self Service. 
 
 
-* WPJ Key present, AAD ID not acquired
+3. **WPJ Key present, AAD ID not acquired**
 
 This signifies that the user has a WPJ certificate in their keychain, but jamfAAD has not successfully obtained the Azure AD ID of the user. JamfAAD may try again to grab the AAD ID of the user within the next two hours. 
 
@@ -104,7 +101,7 @@ This scenario may also be remediated by running /usr/local/jamf/bin/jamfaad gath
 _Note: If this command is run as root, it will do more harm than good. If running from Jamf Pro, make sure to run it as the logged in user!_
 
 
-* Not Registered
+4. **Not Registered**
 
 This indicates that no WPJ certificate is present in the user’s login keychain. This indicates that either the machine has never been registered via Company Portal, or something has happened to the user’s login keychain. If the machine was previously registered, this may indicate a password reset was performed (password resets will most often result in the loss the existing login keychain). 
 
