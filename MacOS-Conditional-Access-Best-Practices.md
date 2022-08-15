@@ -80,11 +80,13 @@ After users register, there are two things to look for on the computer itself to
 
 This signifies that the user has a WPJ certificate in their keychain, and jamfAAD has successfully obtained their Azure AD ID.
 
+
 * WPJ Key present, JamfAAD PLIST missing
 
 This signifies that the user has a WPJ certificate in their keychain, but jamfAAD has never run. This may indicate that the user was manually registered via Company Portal without jamfAAD calling the registration. 
 
 Machines in this state should run the registration policy in Self Service. 
+
 
 * WPJ Key present, AAD ID not acquired
 
@@ -93,6 +95,7 @@ This signifies that the user has a WPJ certificate in their keychain, but jamfAA
 This scenario may also be remediated by running /usr/local/jamf/bin/jamfaad gatherAADInfo on that machine as the logged in user. 
 
 _Note: If this command is run as root, it will do more harm than good. If running from Jamf Pro, make sure to run it as the logged in user!_
+
 
 * Not Registered
 
