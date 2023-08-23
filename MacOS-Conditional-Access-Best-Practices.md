@@ -47,7 +47,7 @@ To configure retry wait and count, [push this PLIST to the com.jamf.management.j
 
 ## Azure AD SSO Extensions
 
-In MacOS 10.15, Apple rolled out their first iteration of SSO extensions. Microsoft has published their SSO extension, which uses Self Service on macOS, and Microsoft Authenticator on iOS. The SSO extension can handle authentication for any app that uses MSAL, or that supports redirect SSO extensions. Since JamfAAD uses MSAL, this means that the SSO extension can handle the JamfAAD sign in prompts automatically. This reduces the registration flow to a single authentication in Company Portal. 
+In MacOS 10.15, Apple rolled out their first iteration of SSO extensions. Microsoft has published their SSO extension, which uses Microsoft Company Portal on macOS, and Microsoft Authenticator on iOS. The SSO extension can handle authentication for any app that uses MSAL, or that supports redirect SSO extensions. Since JamfAAD uses MSAL, this means that the SSO extension can handle the JamfAAD sign in prompts automatically. This reduces the registration flow to a single authentication in Company Portal, and is recommended for all environments. 
 
 _Note: The SSO extension does not bypass MFA, if the jamfAAD sign in falls into a Conditional Access policy requiring MFA, the user will be prompted to sign in and complete MFA_
 
