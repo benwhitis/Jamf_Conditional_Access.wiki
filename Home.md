@@ -2,4 +2,4 @@
 
 [Check out this document on best practices for macOS conditional access with Jamf Pro!](https://github.com/benwhitis/Jamf_Conditional_Access/wiki/MacOS-Conditional-Access-Best-Practices)
 
-This space may be updated in the future as time permits!
+[Check out this document for troubleshooting steps when devices fall out of compliance!](https://github.com/benwhitis/Jamf_Conditional_Access/wiki/Jamf-Conditional-Access-Prompts-and-Troubleshooting-Deactivation)
