@@ -63,9 +63,10 @@ In order to grant jamfAAD access to the SSO extension, com.jamf.management. must
 ## Prompting Users to Register
 To initiate the registration, the user must run the registration policy from Self Service. A policy that leverages osascript, JamfHelper, or other user notification tools can guide the user to execute the policy and provide some explanation of what is happening and why.
 
-[Here's a link to a script that leverages osascript to prompt the user to register from Self Service.](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/userRegistrationPrompt_osascript)
+[Here's a link to a script that leverages SwiftDialog to prompt the user to register from Self Service.](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/User%20Registration%20Prompt.zsh)
 
-![Screen shot of the osascript prompt.](https://user-images.githubusercontent.com/51002118/184690135-26b12089-21e0-4fd0-b454-26984e4b0a2f.png)
+![Screenshot of registration prompt](https://github.com/benwhitis/Jamf_Conditional_Access/assets/51002118/17b760bc-2068-4e05-9df6-0fb595c2a344)
+
 
 
 ***
