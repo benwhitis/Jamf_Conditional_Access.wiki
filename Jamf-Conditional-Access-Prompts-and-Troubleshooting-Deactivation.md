@@ -101,7 +101,7 @@ The logs may contain this message (note this is a debug only message, so it won'
 
 There is some element of chance to this behavior, so it's possible that Jamf Conditional Access will pick the correct account, and nothing will happen. Other times, it may consistently pick the wrong account, resulting in frequent interactive prompts. 
 
-This one can be identified by an extension attribute like this: [DupliceMSALAccountEA](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/DuplicateMSALAccountEA)
+This one can be identified by an extension attribute like this: [DuplicateMSALAccountEA](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/DuplicateMSALAccountEA)
 
 Unfortunately, the only way I've found to clear out the multiple MSAL accounts is to delete the `Local Items` keychain and reboot the machine. This has some drawbacks, as the `Local Items` keychain is used to store things like ssh keys that the user may not have backed up. While it's not as disruptive as wiping the `Login Keychain`, I'd recommend erring on the side of caution, only deploy this script to computers where users have complained about the prompts and understand what is going to happen.
 
