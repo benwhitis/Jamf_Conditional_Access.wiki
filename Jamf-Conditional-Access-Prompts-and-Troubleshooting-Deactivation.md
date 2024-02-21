@@ -91,7 +91,9 @@ To find out more about this response, we'll need to look at the Entra ID sign in
 Reducing the failure rate of the silent authentication will reduce the rate of interactive prompts. Because the user only has to fail the interactive auth a single time to become deactivated, cutting down on silent failures is crucial.
 
 
-###  Multiple MSAL accounts
+###  Multiple MSAL accounts (Fixed in Jamf Pro 11.3)
+**If you're seeing this specific behavior, Jamf Pro 11.3 has enhancements that enable Jamf Conditional Access to pick the correct account every time. Please upgrade to 11.3 or higher!**
+
 This one is most likely to occur in environments where users may use multiple Entra ID accounts throughout the day, or environments where users were recently migrated from one Entra ID tenant to a different one.
 
 When Jamf Conditional Access performs the recurring silent authentication, it first must retrieve the correct account from the MSAL cache. However, if multiple accounts are returned, it's possible for Jamf Conditional Access to pick the wrong one. 
