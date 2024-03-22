@@ -37,6 +37,6 @@ After a gatherAADInfo completes, Jamf Pro will send compliance data to the new r
 # Challenges, and what’s next
 Right now, there is a gap in timing between when the user signs in to Platform SSO, and when Jamf Pro sends compliance updates for the new Device record in Entra ID. Because users will not be able to meet Device Compliance requirements during this time, it is important to make that gap as short as possible. 
 
-In an upcoming version of Jamf Pro, logic will be in place to detect when the user signs in to Platform SSO, and the chain of events to send compliance data will immediately kick off. 
+Future versions of Jamf Pro will have support for this process, shortening this gap and reducing the amount of manual intervention required.
 
 Until then, organizations eager to test Platform SSO with device compliance will need to either wait for the recurring gatherAADInfo to run, or set up a policy to run a gatherAADInfo from Self Service after signing in to Platform SSO.
