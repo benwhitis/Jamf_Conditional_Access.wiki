@@ -1,6 +1,9 @@
 # Introduction
 Microsoft recently (week of March 18) released a new version of Company Portal (v5.2401.2) that enabled Platform SSO features. While this feature is still in Preview, many environments have begun testing Platform SSO with Jamf Conditional Access workflows. This blog describes what kind of behavior we can expect today, and how things will change shape in the future.
 
+# Warning: Platform SSO is in preview
+It is *strongly discouraged* to use Microsoft's Platform SSO in production right now. This document is intended to help administrators understand what the expected behavior is today, and how things will look moving forward. This document is intended to assist with *testing scenarios only*.
+
 ## What happens when a user signs in to Microsoft Platform SSO?
 The local macOS user account password is synced with Entra ID
 
