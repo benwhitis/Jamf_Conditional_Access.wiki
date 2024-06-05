@@ -1,4 +1,5 @@
 # Background
+## ## NOTE: The recurring `gatherAADInfo` was removed in Jamf Pro 11.5. Much of this document does not apply to 11.5 and higher.
 When computers are registered using the Jamf Pro Intune integrations (Conditional Access or Device Compliance), a client-side agent called "Jamf Conditional Access" (formerly JamfAAD) is configured to run a recurring silent authentication against Entra ID every 2 hours. If the silent authentication fails, it will fall back to an interactive authentication. If the interactive authentication also fails, the device will be marked non-compliant and will become deactivated.
 
 This guide will cover broad troubleshooting patterns and the most common scenarios that result in either frequent prompts, or deactivated computers.
