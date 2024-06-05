@@ -20,7 +20,7 @@ Link to script: [https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/
 
 ## Pre-requisites 
 ### Managed Login Item
-Because this script creates a LaunchAgent, by default the user will receive a notification that a login item has been added. This can be silenced by deploying a managed login items configuration profile to allow the LaunchAgent by its label, `com.jamf.management.jamfAAD.migrator.plist`. [Link to a configuration profile here.](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/Managed%20Login%20Items%20-%20Jamf%20Device%20Compliance%20Migration.mobileconfig). (Download, save as .mobileconfig, upload to Jamf Pro, deploy to computers)
+Because this script creates a LaunchAgent, by default the user will receive a notification that a login item has been added. This can be silenced by deploying a managed login items configuration profile to allow the LaunchAgent by its label, `com.jamf.management.jamfAAD.migrator.plist`. [Link to a configuration profile here](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/Managed%20Login%20Items%20-%20Jamf%20Device%20Compliance%20Migration.mobileconfig). (Download, save as .mobileconfig, upload to Jamf Pro, deploy to computers)
 
 This profile can be deployed before the rest of the migration flow runs. It pre-approves the LaunchAgent so the user does not receive a notification when the LaunchAgent is created.
 
