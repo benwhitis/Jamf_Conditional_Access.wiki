@@ -4,7 +4,7 @@ The migration from Jamf Pro's Conditional Access integration to the new Device C
 On Jamf Pro 11.5 and higher, this `gatherAADInfo` still needs to complete, but must be called via script or command line. In addition, the command must be run while the user is logged in, as there may be a prompt for the user to sign in.
 
 ## Script details
-The script linked on this page is intended to simplify this migration process by enabling a script that will run a `gatherAADInfo` as the logged in user via a LaunchAgent. The LaunchAgent will run immediately if the user is logged in. If the user is not logged in, the script will run the next time the user logs in. Afterward, the LaunchAgent is deleted automatically.
+[The script linked here](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/DeviceComplianceMigrator.sh) is intended to simplify this migration process by enabling a script that will run a `gatherAADInfo` as the logged in user via a LaunchAgent. The LaunchAgent will run immediately if the user is logged in. If the user is not logged in, the script will run the next time the user logs in. Afterward, the LaunchAgent is deleted automatically.
 
 This script also forces a jamf management framework update to ensure the computer is ready for migration before the gatherAADInfo runs.
 
@@ -15,6 +15,8 @@ In detail, the script does the following:
 2. Creates a script in `/Users/$USER/Library/JamfAADStaging`
 3. Creates a LaunchAgent in `/Users/$USER/Library/LaunchAgents` to run the script from step 2 if the user is logged in, or the next time the user logs in.
 4. The script in step 2 runs a gatherAADInfo to complete the migration, then deletes the LaunchAgent and the script. The LaunchAgent will be unloaded the next time the user logs out or reboots.
+
+Link to script: [https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/DeviceComplianceMigrator.sh](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/DeviceComplianceMigrator.sh)
 
 ## Pre-requisites 
 ### Managed Login Item
