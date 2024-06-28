@@ -97,7 +97,7 @@ Machines in this state should run the registration policy in Self Service.
 
 This signifies that the user has a WPJ certificate in their keychain, but jamfAAD has not successfully obtained the Azure AD ID of the user. JamfAAD may try again to grab the AAD ID of the user within the next two hours. 
 
-This scenario may also be remediated by running /usr/local/jamf/bin/jamfaad gatherAADInfo on that machine as the logged in user. 
+This scenario may also be remediated by running `/Library/Application\ Support/JAMF/Jamf.app/Contents/MacOS/Jamf\ Conditional\ Access.app/Contents/MacOS/Jamf\ Conditional\ Access gatherAADInfo` on that machine as the logged in user. 
 
 _Note: If this command is run as root, it will do more harm than good. If running from Jamf Pro, make sure to run it as the logged in user!_
 
