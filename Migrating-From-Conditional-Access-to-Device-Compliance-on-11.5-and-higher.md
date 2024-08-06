@@ -1,3 +1,6 @@
+# UPDATE - GCC High now supported
+Jamf Pro 11.7.1 supports device compliance migration for Microsoft GCC High environments. Organizations using GCC High must modify the script before deploying. Please replace the client ID on line 18 with this value: `dcf07df3-346f-4f0e-b803-c1f0ea0fb5ae`
+
 # Overview
 The migration from Jamf Pro's Conditional Access integration to the new Device Compliance integration requires each registered computer to successfully complete a `gatherAADInfo` in order to send data across the new connection. Prior to Jamf Pro 11.5, a recurring `gatherAADInfo` ran every 2 hours. This was removed in 11.5 due to some [undesired consequences of running this recurring authentication](https://github.com/benwhitis/Jamf_Conditional_Access/wiki/Jamf-Conditional-Access-Prompts-and-Troubleshooting-Deactivation). 
 
