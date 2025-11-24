@@ -29,19 +29,9 @@ To use UseWKWebView, [push this PLIST out to the com.jamf.management.jamfAAD pre
 
 
 ### Retry Logic
-The JamfAAD agent attempts to refresh the user’s session token when the LaunchAgent loads, and additionally once every two hours. This refresh is performed using an MSAL silent authentication flow. If this silent authentication fails to obtain a user session token for any reason, jamfAAD will fall back to an interactive MSAL flow, resulting in the user being prompted to sign in with their Azure AD credentials again.
+Note: The retry logic configuration is no longer needed, as Jamf Conditional Access.app no longer runs a recurring gatherAADInfo (as of Jamf Pro 11.5). Retry logic only applied to the recurring gatherAADInfo, so it no longer serves a purpose.
 
-In many scenarios, this is jamfAAD helpfully doing its job. For example, if the user’s Azure AD credentials have been changed, jamfAAD will need to prompt the user for their new Azure AD credentials. JamfAAD might also prompt for the user to sign in if a conditional access policy requires interactive sign ins (this may be a painpoint for end users, and conditional access policies should be configured to not force re-authentication if possible).
-
-However, jamfAAD may also fail to retrieve a user’s session token in a scenario where the LaunchAgent loads but a stable network connection has not yet been established. This momentary lack of connectivity may result in jamfAAD falling back to the interactive flow, prompting the user to sign in again. This may manifest as the user having a JamfAAD prompt waiting for them every morning.
-
-In Jamf Pro 10.27 and higher, JamfAAD can be configured to wait and retry a silent authentication a configurable number of times before falling back to an interactive flow. Configuring this retry logic to try again just a couple of times over a few minutes is enough to ensure users are not prompted due to network related timing issues. **This setting is recommended for all environments.** The retry wait and count settings can be adjusted if desired, but these default settings should cover the most common scenarios.
-
-To configure retry wait and count, [push this PLIST to the com.jamf.management.jamfAAD preference domain.](https://github.com/benwhitis/Jamf_Conditional_Access/blob/main/retryWaitAndCount.plist)
-
-![Token wait and retry count settings in Jamf Pro](https://user-images.githubusercontent.com/51002118/184689077-88d3d673-b949-47c5-8657-efe69ac85546.png)
-
-
+I have removed the content of this section but will leave this text in place for those looking for information on the retry logic
 
 ***
 
